@@ -19,12 +19,20 @@
 
 .evidence{margin-top:0}
 @media(max-width:450px){.media{gap:6px}}
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #abf2ca;
+    margin-bottom: 20px;
+}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="brand" href="#home">PowerDown ⚡</a><nav class="nav-links" aria-label="Portfolio navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#reflection">Reflection</a><a href="#skills">Skills</a><a href="#resources">Resources</a></nav></div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">TM2213 / TK2323 · Mobile Programming</p><h1>Building a greener tomorrow.</h1><p class="subtitle">My mobile development journey, from a static interface to PowerDown, an Android application that encourages everyday energy-saving habits.</p><div class="hero-buttons"><a class="button primary" href="#projects" target="_blank" rel="noopener noreferrer">Explore projects</a><a class="button light" href="#labs" target="_blank" rel="noopener noreferrer">View lab work</a></div></div><aside class="profile"><div class="monogram" aria-hidden="true">FA</div><h2>Fatin Nur Aisyah</h2><p>Computer Science student · UKM</p><dl><div><dt>Full name</dt><dd>Fatin Nur Aisyah binti Abdul Jalil</dd></div><div><dt>Matric number</dt><dd>A209250</dd></div><div><dt>Programme</dt><dd>Computer Science (Networking)</dd></div><div><dt>Faculty</dt><dd>FTSM, UKM</dd></div><div><dt>Instructor</dt><dd>Dr. Norizal</dd></div></dl></aside></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">TM2213 / TK2323 · Mobile Programming</p><h1>Building a greener tomorrow.</h1><p class="subtitle">My mobile development journey, from a static interface to PowerDown, an Android application that encourages everyday energy-saving habits.</p><div class="hero-buttons"><a class="button primary" href="#projects" target="_blank" rel="noopener noreferrer">Explore projects</a><a class="button light" href="#labs" target="_blank" rel="noopener noreferrer">View lab work</a></div></div><aside class="profile"><img class="profile-photo" src="images/profile.jpg" alt="Fatin Nur Aisyah"><h2>Fatin Nur Aisyah</h2><p>Computer Science student · UKM</p><dl><div><dt>Full name</dt><dd>Fatin Nur Aisyah binti Abdul Jalil</dd></div><div><dt>Matric number</dt><dd>A209250</dd></div><div><dt>Programme</dt><dd>Computer Science (Networking)</dd></div><div><dt>Faculty</dt><dd>FTSM, UKM</dd></div><div><dt>Instructor</dt><dd>Dr Mohamad Norizal bin Abdullah</dd></div></dl></aside></div></section>
 <section class="section" id="about"><div class="wrap"><p class="eyebrow">About my portfolio</p><h2>Small actions, brighter tomorrow.</h2><p class="intro">I am a Computer Science (Networking) student at Universiti Kebangsaan Malaysia. My goal is to learn how to build useful, accessible mobile applications while developing my understanding of UI design, state management, databases and connected services.</p><div class="sdg-grid"><article class="panel"><span class="sdg-tag">SDG 7</span><h3>Affordable and Clean Energy</h3><p>Unnecessary electricity consumption can occur when lights, chargers and appliances are left on or used inefficiently. This wastes energy and can increase household electricity costs. I chose SDG 7 because simple household habits can help people become more aware of their everyday energy use.</p></article><article class="panel"><p class="eyebrow">My solution</p><h3>PowerDown</h3><p>PowerDown encourages users to build energy-saving habits by recording tasks, planning routines, tracking points and sharing progress. Its aim is to increase awareness and motivation rather than directly measure electricity consumption.</p></article></div></div></section>
 <section class="section" id="labs"><div class="wrap"><p class="eyebrow">Coursework</p><h2>Lab 1–5</h2><p class="intro">Five stages of learning Android development with Jetpack Compose.</p><div class="labs" id="lab-cards"></div></div></section>
 <section class="section" id="projects"><div class="wrap"><p class="eyebrow">Application development</p><h2>Projects</h2><p class="intro">Two versions of PowerDown, extending the same SDG theme.</p><div class="projects" id="project-cards"></div></div></section>
@@ -45,6 +53,13 @@ const evidence = {
   project2: {video:"https://youtu.be/uC3VmVjfwaM", repo:"https://github.com/A209250/A209250_FatinNurAisyah_Dr.Norizal_Project2", images:[{"src": "images/project2/tasks.png", "caption": "Personal tasks and locally calculated score"}, {"src": "images/project2/weather-ukm.png", "caption": "Location and Open-Meteo weather at simulated UKM"}, {"src": "images/project2/after-sync.png", "caption": "After sync: 70 points locally and in Firestore"}]}
 };
 const labFolder = "https://drive.google.com/drive/folders/1D1eA9Ucib3PFLLTgOKg_lOX9QiWz4Yln?usp=sharing"; // shared lab/project folder URL
+const labDriveLinks = {
+  lab1: "https://drive.google.com/drive/folders/1_HGrIu4JpRX70rpwHE8CtrukkGHbbBRF?usp=drive_link",
+  lab2: "https://drive.google.com/drive/folders/1VFtZ_5xS_cEWD5_WpdoXA8eQD-85LnHb?usp=drive_link",
+  lab3: "https://drive.google.com/drive/folders/1R-4baYfLEJCFvWYPulhSq013ZQ4nXdMs?usp=drive_link",
+  lab4: "https://drive.google.com/drive/folders/12utNc79lIUyC-LNS5NoNC522FUfVS8yL?usp=drive_link",
+  lab5: "https://drive.google.com/drive/folders/1PeGyyo00lFr3Xa2AeEqWSYCDMqGpgRxT?usp=drive_link"
+};
 const labs = [
 ["lab1","Lab 1","UI components","Created the initial PowerDown dashboard using Text, Row, Column and Box, with an energy race, daily tasks and rewards.","Coming from a multimedia background, I wanted PowerDown to have an organised and visually appealing interface. I learned that Row, Column, Box and modifiers work together to control the layout. Arranging the points and task counters side by side and adjusting the spacing helped me appreciate how small design decisions affect readability. Although the dashboard was static, it became the foundation for the rest of my application."],
 ["lab2","Lab 2","Interaction & state","Added a profile name input and a Save Profile action using TextField, Button and Compose state.","I wanted PowerDown to feel more personal by allowing users to enter their names. Testing the Save Profile button with my own name helped me understand how mutable state and recomposition update the interface. Separating the entered name from the saved name taught me how to control when changes appear on screen. This lab made me realise that an interactive application needs more than a well-designed interface."],
@@ -98,7 +113,7 @@ function proof(key){
   }else{
     wrap.append(el("div","missing video-pending",e.video?"YouTube link needs correction":"YouTube VSR to be added"));
   }
-  if(key.startsWith("lab"))links.append(link("View Drive files ↗",labFolder));
+  if(key.startsWith("lab"))links.append(link("View Drive files ↗",labDriveLinks[key]));
   if(e.repo)links.append(link("View on GitHub ↗",e.repo));
   else if(key.startsWith("project"))links.append(el("span","pending","GitHub link pending"));
   wrap.append(links);return wrap;
