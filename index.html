@@ -27,6 +27,13 @@
     border: 3px solid #abf2ca;
     margin-bottom: 20px;
 }
+.media figcaption {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.4;
+    color: var(--muted);
+}
 </style>
 </head>
 <body>
@@ -95,7 +102,7 @@ function proof(key){
     const f=el("figure"), i=el("img");
     i.src=img.src;i.alt=img.caption;i.loading="lazy";
     const a=el("a");a.href=img.src;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Open full-size screenshot: "+img.caption);
-    a.append(i);f.append(a);media.append(f);
+    a.append(i); f.append(a, el("figcaption", "", img.caption)); media.append(f);
   }
   const id=youtubeId(e.video), links=el("div","links");
   const heading=el("strong","","Video stimulated recall");
